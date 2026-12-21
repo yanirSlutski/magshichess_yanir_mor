@@ -1,9 +1,9 @@
 #pragma once
 #include <string>
 #include <iostream>
+#include "Utils.h"
+#include "Exeptions.h"
 
-#define BLACK true
-#define WHITE false
 
 class Piece
 {
@@ -22,8 +22,9 @@ public:
 	bool getColor() const;
 	std::string getPos() const;
 	bool getHasMoved() const;
+	
 
 	//extra
-	//virtual int move() = 0;
+	virtual bool move(std::string move, Piece* (&board)[ROW][COL]) const = 0;//returns true if the move is valid false otherwise
 
 };

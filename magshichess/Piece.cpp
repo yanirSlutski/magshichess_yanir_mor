@@ -29,3 +29,5 @@ bool Piece::getHasMoved() const
 	return this->_hasMoved;
 }
 
+
+

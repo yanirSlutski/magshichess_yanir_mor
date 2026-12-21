@@ -1,11 +1,9 @@
 #pragma once
-#include "Piece.h"
+#include "Pieces.h"
+#include "Utils.h"
+#include "Exeptions.h"
 #include <vector>
 
-#define ROW 8
-#define COL 8
-#define TURN_LETTER_TO_NUM 'a'
-#define TURN_CHARNUM_TO_NUM '1'
 
 enum codes
 {
@@ -26,7 +24,6 @@ class Board
 {
 private:
 	//fields
-	Piece* _board[ROW][COL];
 	std::vector<Piece*> _whitePieces;
 	std::vector<Piece*> _blackPieces;
 
@@ -40,6 +37,10 @@ public:
 	~Board();
 	int move(std::string move);//check if the move is valid and retuurn the corosponding code
 	Piece* getPieceAt(std::string pos);// format: "e4" 
+	
+	void printBoard();//for testing
+
+	Piece* _board[ROW][COL]; //TODO  move to private (in public for testing)
 	
 
 };
