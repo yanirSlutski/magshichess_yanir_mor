@@ -13,6 +13,8 @@ protected:
 	std::string _pos; //example: "e4"
 	bool _hasMoved; //used for pawn, king, rook for their special moves
 
+	bool isSamePosAsBoard(std::string pos) const;
+
 public:
 	//methods
 	Piece(bool color, std::string pos);
@@ -26,5 +28,4 @@ public:
 
 	//extra
 	virtual bool move(std::string move, Piece* (&board)[ROW][COL]) const = 0;//returns true if the move is valid false otherwise
-
 };

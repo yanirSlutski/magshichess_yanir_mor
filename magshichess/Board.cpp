@@ -101,13 +101,13 @@ int main()
 	newBoard._board[row][col] = &rook1;
 
 
-	Pieces::Rook rook2(false, "c5");
-	Utils::getColAndRow(rook2.getPos(), row, col);
-	newBoard._board[row][col] = &rook2;
+	Pieces::King king1(false, "b5");
+	Utils::getColAndRow(king1.getPos(), row, col);
+	newBoard._board[row][col] = &king1;
 
 	newBoard.printBoard();
 	
-	bool isValid = rook2.move(rook2.getPos() + rook1.getPos(), newBoard._board);
+	bool isValid = king1.move(king1.getPos() + rook1.getPos(), newBoard._board);
 	std::cout << isValid << std::endl;
 
 	return 0;
