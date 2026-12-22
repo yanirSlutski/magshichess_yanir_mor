@@ -29,8 +29,8 @@ bool Piece::getHasMoved() const
 	return this->_hasMoved;
 }
 
-//throw wrongPosition expetion when the piece saved pos isnt the same the board pos
-void Piece::isSamePosAsBoard(std::string pos) const
+//throw wrongPosition expetion when the piece pos isn't the same the board pos for that piece
+void Piece::isSamePosAsBoard(std::string pos) const const
 {
 	int myRow, myCol, posRow, posCol;
 	Utils::getColAndRow(pos, posRow, posCol);

@@ -13,7 +13,7 @@ protected:
 	std::string _pos; //example: "e4"
 	bool _hasMoved; //used for pawn, king, rook for their special moves
 
-	bool isSamePosAsBoard(std::string pos) const;
+	void isSamePosAsBoard(std::string pos) const;
 
 public:
 	//methods
