@@ -89,31 +89,31 @@ void Board::printBoard()
 	std::cout << std::endl << std::endl;//go down two rows
 }
 
-////TESTING AND DEBUGING---------
-//int main()
-//{
-//
-//	Board newBoard("hfdss");
-//	int row, col;
-//
-//	Pieces::Rook rook1(false, "c4");
-//	Utils::getColAndRow(rook1.getPos(), row, col);
-//	newBoard._board[row][col] = &rook1;
-//
-//	Pieces::Rook rook2(false, "e4");
-//	Utils::getColAndRow(rook2.getPos(), row, col);
-//	newBoard._board[row][col] = &rook2;
-//
-//
-//	Pieces::Queen queen(false, "c8");
-//	Utils::getColAndRow(queen.getPos(), row, col);
-//	newBoard._board[row][col] = &queen;
-//
-//	newBoard.printBoard();
-//	
-//	bool isValid = queen.move(queen.getPos() + rook1.getPos(), newBoard._board);
-//	std::cout << isValid << std::endl;
-//
-//	return 0;
-//}
-////TESTING AND DEBUGING---------
+//TESTING AND DEBUGING---------
+int main()
+{
+
+	Board newBoard("hfdss");
+	int row, col;
+
+	Pieces::Rook rook1(false, "c4");
+	Utils::getColAndRow(rook1.getPos(), row, col);
+	newBoard._board[row][col] = &rook1;
+
+	Pieces::Rook rook2(false, "e4");
+	Utils::getColAndRow(rook2.getPos(), row, col);
+	newBoard._board[row][col] = &rook2;
+
+
+	Pieces::Knight knight(false, "a5");
+	Utils::getColAndRow(knight.getPos(), row, col);
+	newBoard._board[row][col] = &knight;
+
+	newBoard.printBoard();
+	
+	bool isValid = knight.move(knight.getPos() + rook1.getPos(), newBoard._board);
+	std::cout << isValid << std::endl;
+
+	return 0;
+}
+//TESTING AND DEBUGING---------
