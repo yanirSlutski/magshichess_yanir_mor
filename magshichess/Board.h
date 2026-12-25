@@ -29,7 +29,7 @@ private:
 
 
 	//methods for helping with updating / manging the fields/methods
-	bool isInCheck(bool color); // helper for move function
+	bool isInCheck(bool color); // checks if the chosen color's king is threatend
 	void updateVector(std::string dst);
 
 
@@ -39,7 +39,7 @@ public:
 	void movePiece(std::string move);//return to private later
 	Board(std::string positions);
 	~Board();
-	int move(std::string move);//check if the move is valid and retuurn the corosponding code
+	int move(std::string move, bool turn);//check if the move is valid and retuurn the corosponding code
 	Piece* getPieceAt(std::string pos);// format: "e4" 
 	
 	void printBoard();//for testing

@@ -12,13 +12,23 @@ Board::Board(std::string positions)
 	{
 		for (int col = 0; col < COL; col++)
 		{
-			char currentPiece = positions[row * COL + col];
+			int currIdx = row * COL + col;
+			char currentPiece;
+			if (positions.length() <= currIdx)
+			{
+				currentPiece = '#';
+			}
+			else
+			{
+				currentPiece = positions[currIdx];
+			}
+			
 			
 			char type;
 			bool color = false;
 			std::string pos;
-			pos += char(row + TURN_LETTER_TO_NUM);
-			pos += char(col + TURN_CHARNUM_TO_NUM);
+			pos += char(col + TURN_LETTER_TO_NUM);
+			pos += char(row + TURN_CHARNUM_TO_NUM);
 
 			if ('Z' >= currentPiece && currentPiece >= 'A')//turn lower to upper
 			{
@@ -76,16 +86,6 @@ Board::Board(std::string positions)
 //class destructor
 Board::~Board()
 {
-	for (int i = 0; i < this->_whitePieces.size(); i++)//delete the white Pieces
-	{
-		delete this->_whitePieces[i];
-	}
-
-	for (int i = 0; i < this->_blackPieces.size(); i++)//delete the black Pieces
-	{
-		delete this->_blackPieces[i];
-	}
-
 	for (int i = 0; i < ROW; i++)//free all pieces left on the board if there are some 
 	{
 		for (int j = 0; j < COL; j++)
@@ -93,18 +93,63 @@ Board::~Board()
 			if (this->_board[i][j] != nullptr)
 			{
 				delete this->_board[i][j];
-				this->_board[i][j] = nullptr;
 			}
 		}
 	}
 
-	this->_lastEatenPiece = nullptr;
+	this->_whitePieces.clear();
+	this->_blackPieces.clear();
+
+	if (this->_lastEatenPiece != nullptr)
+	{
+		delete this->_lastEatenPiece;
+	}
 }
 
-int Board::move(std::string move)
+int Board::move(std::string move, bool turnColor)
 {
-	//TODO check a move if is valid, return the matching error code
-	return 0;
+	
+	int srcRow = 0, srcCol = 0, dstRow = 0, dstCol = 0;
+	Utils::getColAndRow(move.substr(0, 2), srcRow, srcCol);
+	Utils::getColAndRow(move.substr(2, 2), dstRow, dstCol);
+
+	if (0 > srcRow || srcRow > ROW ||
+		0 > srcCol || srcCol > COL ||
+		0 > dstRow || dstRow > ROW ||
+		0 > dstCol || dstCol > COL)
+	{
+		return OUT_OF_BOUNDS; // positions are not in the board dimensions
+	}
+
+	if (srcRow == dstRow && srcCol == dstCol)
+	{
+		return SRC_EQUAL_DST; // if src square is equal dst square
+	}
+
+	if (this->_board[srcRow][srcCol] == nullptr || this->_board[srcRow][srcCol]->getColor() != turnColor)
+	{
+		return NO_PIECE_AT_SRC;//check if there is a piece of the current player in src square
+	}
+
+	if (this->_board[dstRow][dstCol] != nullptr && this->_board[dstRow][dstCol]->getColor() == turnColor)
+	{
+		return SAME_PLAYER_DST;// there is a piece of the current player in the dst square
+	}
+
+	if (!this->_board[srcRow][srcCol]->move(move, this->_board))
+	{
+		return INVALID_PIECE_MOVEMENT;
+	}
+
+	// add a check if the move will cause a check on the current player
+
+
+
+
+	//add a check if a valid mate has occured
+	
+	this->movePiece(move);
+	return VALID_MOVE;
 }
 
 Piece* Board::getPieceAt(std::string pos)
@@ -163,15 +208,15 @@ void Board::printBoard()
 				continue;
 			}
 
-			if (i == 0 || i == ROW + 1 )//print col markings
+			if (j == 0 || j == COL + 1 )//print row markings
 			{
-				std::cout << " " << (char)(j - 1 + TURN_CHARNUM_TO_NUM) << " ";
+				std::cout << " " << (char)(i - 1 + TURN_CHARNUM_TO_NUM) << " ";
 				continue;
 			}
 
-			if (j == 0 || j == COL + 1)//print row markings
+			if (i == 0 || i == ROW + 1)//print col markings
 			{
-				std::cout << " " << (char)(i - 1 + TURN_LETTER_TO_NUM) << " ";
+				std::cout << " " << (char)(j - 1 + TURN_LETTER_TO_NUM) << " ";
 				continue;
 			}
 
@@ -191,48 +236,24 @@ void Board::printBoard()
 //TESTING AND DEBUGING---------
 int main()
 {
-
-	Board newBoard(STARTING_POSITIONS);
+	
+	Board newBoard("#");
 	int row, col;
-	newBoard.printBoard();
-	std::cout << newBoard._board[0][0]->getColor() << std::endl;
-	std::cout << newBoard._board[0][0]->getPos() << std::endl;
-	for (int i = 0; i < newBoard._whitePieces.size(); i++)
-	{
-		std::cout << newBoard._whitePieces[i]->getPos() << newBoard._whitePieces[i]->getColor() << " |";
-	}
-	std::cout << std::endl;
-	for (int i = 0; i < newBoard._blackPieces.size(); i++)
-	{
-		std::cout << newBoard._blackPieces[i]->getPos() << newBoard._blackPieces[i]->getColor() << " |";
-	}
-	std::cout << std::endl;
-/*
-	Pieces::Rook rook1(false, "c4");
-	Utils::getColAndRow(rook1.getPos(), row, col);
-	newBoard._board[row][col] = &rook1;
 
-	Pieces::Rook rook2(false, "e3");
-	Utils::getColAndRow(rook2.getPos(), row, col);
-	newBoard._board[row][col] = &rook2;
+	Pieces::Knight* test = new Pieces::Knight(WHITE, "c6");
+	Utils::getColAndRow(test->getPos(), row, col);
+	newBoard._board[row][col] = test;
 
-
-	Pieces::Knight knight(false, "a5");
-	Utils::getColAndRow(knight.getPos(), row, col);
-	newBoard._board[row][col] = &knight;
+	Pieces::Rook* rook = new Pieces::Rook(WHITE, "b5");
+	Utils::getColAndRow(rook->getPos(), row, col);
+	newBoard._board[row][col] = rook;
 
 	newBoard.printBoard();
+	std::cout << test->move(test->getPos() + rook->getPos(), newBoard._board);
 	
-	bool isValid = knight.move(knight.getPos() + rook1.getPos(), newBoard._board);
-	std::cout << isValid << std::endl;
-
-	newBoard.movePiece(knight.getPos() + rook1.getPos());
 	
-	newBoard.printBoard();
-	isValid = knight.move(knight.getPos() + rook2.getPos(), newBoard._board);
-	std::cout << isValid << std::endl;
-	std::cout << knight.getPos() << std::endl;
-*/
+	
+
 	return 0;
 }
 //TESTING AND DEBUGING---------

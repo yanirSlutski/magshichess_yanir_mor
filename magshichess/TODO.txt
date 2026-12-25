@@ -1,0 +1,13 @@
+go over all pieces 
+
+add expetions
+
+add connection to forntend
+
+orginize all classes functions/ fields in private/public
+
+update uml
+
+make pawn
+
+do a isInCheck function and isMate
