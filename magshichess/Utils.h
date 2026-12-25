@@ -10,6 +10,7 @@
 
 #define TURN_LETTER_TO_NUM 'a'
 #define TURN_CHARNUM_TO_NUM '1'
+#define UPPER_LOWER_DIFF ('a' - 'A')
 
 class Utils
 {

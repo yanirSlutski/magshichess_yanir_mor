@@ -4,6 +4,7 @@
 #include "Exeptions.h"
 #include <vector>
 
+#define STARTING_POSITIONS "RNBKQBNRPPPPPPPP################################pppppppprnbkqbnr"
 
 enum codes
 {
@@ -24,16 +25,19 @@ class Board
 {
 private:
 	//fields
-	std::vector<Piece*> _whitePieces;
-	std::vector<Piece*> _blackPieces;
+	Piece* _lastEatenPiece;
 
 
 	//methods for helping with updating / manging the fields/methods
 	bool isInCheck(bool color); // helper for move function
 	void updateVector(std::string dst);
 
+
 public:
-	Board(std::string board);
+	std::vector<Piece*> _whitePieces;//return to private TODO
+	std::vector<Piece*> _blackPieces;//return to private TODO
+	void movePiece(std::string move);//return to private later
+	Board(std::string positions);
 	~Board();
 	int move(std::string move);//check if the move is valid and retuurn the corosponding code
 	Piece* getPieceAt(std::string pos);// format: "e4" 

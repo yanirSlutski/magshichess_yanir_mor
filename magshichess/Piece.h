@@ -24,6 +24,9 @@ public:
 	bool getColor() const;
 	std::string getPos() const;
 	bool getHasMoved() const;
+
+	//setters
+	void setPos(std::string pos);
 	
 
 	//extra

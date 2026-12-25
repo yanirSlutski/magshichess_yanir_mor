@@ -29,6 +29,12 @@ bool Piece::getHasMoved() const
 	return this->_hasMoved;
 }
 
+//setters
+void Piece::setPos(std::string pos)
+{
+	this->_pos = pos;
+}
+
 //throw wrongPosition expetion when the piece pos isn't the same the board pos for that piece
 void Piece::isSamePosAsBoard(std::string pos) const const
 {
