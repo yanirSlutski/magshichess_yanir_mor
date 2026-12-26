@@ -23,3 +23,16 @@ public:
 		return "ERROR: out of board bounds";
 	}
 };
+
+//when trying to crate two kings if the same color on one board
+class twoKingsOfSameColor : public std::exception
+{
+public:
+	const char* what() const noexcept override
+	{
+		return "ERROR: tried to make two kings of the same color";
+	}
+};
+
+
+

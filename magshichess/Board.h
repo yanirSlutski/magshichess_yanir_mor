@@ -23,20 +23,6 @@ enum codes
 
 class Board
 {
-private:
-	//fields
-	Piece* _lastEatenPiece;
-	std::vector<Piece*> _whitePieces;
-	std::vector<Piece*> _blackPieces;
-	Piece* _board[ROW][COL];
-
-
-	//methods for helping with updating / manging the fields/methods
-	bool isInCheck(bool color); // checks if the chosen color's king is threatend
-	void movePiece(std::string move);
-	void updateVector(std::string dst);//TODO
-
-
 public:
 	//methods
 
@@ -44,13 +30,29 @@ public:
 	Board(std::string positions);
 	~Board();
 
-	
+
 	int move(std::string move, bool turn);//check if the move is valid and return the corosponding code
 	Piece* getPieceAt(std::string pos);// format: "e4" 
-	
+
 	//testing and debuging
 	void printBoard();
 
-	
+
+private:
+	//fields
+	Piece* _lastEatenPiece;
+	std::vector<Piece*> _whitePieces;
+	std::vector<Piece*> _blackPieces;
+	std::string whiteKingPos;
+	std::string blackKingPos;
+	Piece* _board[ROW][COL];
+
+
+
+	//methods for helping with updating / manging the fields/methods
+	bool isInCheck(bool color); // checks if the chosen color's king is threatend
+	void movePiece(std::string move);
+	void updateVector(std::string dst);//TODO
+
 
 };

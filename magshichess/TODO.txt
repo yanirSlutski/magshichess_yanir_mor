@@ -4,7 +4,7 @@ connect frontend
 
 update uml
 
-make pawn
+add try and catch for twoKingOfSameColor
 
 make update vector method in board.cpp
 

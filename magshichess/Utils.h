@@ -8,11 +8,14 @@
 #define BLACK true
 #define WHITE false
 
+#define WHITE_DIRECTION -1
+#define BLACK_DIRECTION 1
+
 #define TURN_LETTER_TO_NUM 'a'
 #define TURN_CHARNUM_TO_NUM '1'
 #define UPPER_LOWER_DIFF ('a' - 'A')
 
-#define STARTING_POSITIONS "RNBKQBNRPPPPPPPP################################pppppppprnbkqbnr"
+#define STARTING_POSITIONS "pppppppprnbkqbnr################################RNBKQBNRPPPPPPPP"
 
 class Utils
 {

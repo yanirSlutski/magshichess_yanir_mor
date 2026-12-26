@@ -30,6 +30,7 @@ public:
 
 	//setters
 	void setPos(std::string pos);
+	void setHasMoved(bool hasMoved);
 	
 	//returns true if the move is valid false otherwise
 	virtual bool move(std::string move, Piece* (&board)[ROW][COL]) const = 0;

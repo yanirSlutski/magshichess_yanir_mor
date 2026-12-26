@@ -6,6 +6,8 @@
 Board::Board(std::string positions)
 {
 	this->_lastEatenPiece = nullptr;// init
+	this->whiteKingPos = "";
+	this->blackKingPos = "";
 	
 
 	for (int row = 0; row < ROW; row++)//fill board and vectors
@@ -24,7 +26,7 @@ Board::Board(std::string positions)
 			}
 			
 			
-			char type;
+			char type = ' ';
 			bool color = false;
 			std::string pos;
 			pos += char(col + TURN_LETTER_TO_NUM);
@@ -58,12 +60,22 @@ Board::Board(std::string positions)
 				break;
 			case 'k':
 				this->_board[row][col] = new Pieces::King(color, pos);
+				if (color == WHITE)
+				{
+					if (this->whiteKingPos != "") { throw twoKingsOfSameColor(); }
+					this->whiteKingPos = pos;
+				}
+				else if (color == BLACK)
+				{
+					if (this->blackKingPos != "") { throw twoKingsOfSameColor(); }
+					this->blackKingPos = pos;
+				}
 				break;
 			case 'q':
 				this->_board[row][col] = new Pieces::Queen(color, pos);
 				break;
-			//case 'pawn':
-			//	this->_board[row][col] = &Pieces::Rook(color, pos); TODO
+			case 'p':
+				this->_board[row][col] = new Pieces::Pawn(color, pos);
 				break;
 			default:
 				this->_board[row][col] = nullptr;
@@ -151,7 +163,7 @@ int Board::move(std::string move, bool turnColor)
 
 
 	//add a check if a valid mate has occured
-	
+
 	this->movePiece(move);
 	return VALID_MOVE;
 }
@@ -203,16 +215,16 @@ void Board::printBoard()
 		{
 			std::cout << " ";
 			//print corners
-			if ((i == 0 && j == 0)			   ||
+			if ((i == 0 && j == 0) ||
 				(i == ROW + 1 && j == COL + 1) ||
-				(i == ROW + 1 && j == 0)       ||
-				(i == 0 && j ==  COL + 1)		)
+				(i == ROW + 1 && j == 0) ||
+				(i == 0 && j == COL + 1))
 			{
 				std::cout << "   ";
 				continue;
 			}
 
-			if (j == 0 || j == COL + 1 )//print row markings
+			if (j == 0 || j == COL + 1)//print row markings
 			{
 				std::cout << " " << (char)(i - 1 + TURN_CHARNUM_TO_NUM) << " ";
 				continue;
@@ -226,7 +238,14 @@ void Board::printBoard()
 
 			if (this->_board[i - 1][j - 1] != nullptr)//print board
 			{
-				std::cout << "[*]";
+				if (this->_board[i - 1][j - 1]->getColor() == WHITE)
+				{
+					std::cout << "[W]";
+				}
+				else
+				{
+					std::cout << "[B]";
+				}
 			}
 			else
 			{
@@ -241,20 +260,20 @@ void Board::printBoard()
 int main()
 {
 	
-	Board newBoard("#");
-	int row, col;
+	//Board newBoard("");
+	//int row, col;
 
-	Pieces::Knight* test = new Pieces::Knight(WHITE, "c6");
-	Utils::getColAndRow(test->getPos(), row, col);
-	newBoard._board[row][col] = test;
+	//Pieces::Pawn* test = new Pieces::Pawn(BLACK, "c3");
+	//Utils::getColAndRow(test->getPos(), row, col);
+	//newBoard._board[row][col] = test;
 
-	Pieces::Rook* rook = new Pieces::Rook(WHITE, "b4");
-	Utils::getColAndRow(rook->getPos(), row, col);
-	newBoard._board[row][col] = rook;
+	///*Pieces::Rook* rook = new Pieces::Rook(WHITE, "b4");
+	//Utils::getColAndRow(rook->getPos(), row, col);
+	//newBoard._board[row][col] = rook;*/
 
-	newBoard.printBoard();
-	std::cout << test->move(test->getPos() + rook->getPos(), newBoard._board);
-	
+	//newBoard.printBoard();
+	//std::cout << test->move(test->getPos() + "c5", newBoard._board);
+	//
 	
 	
 
