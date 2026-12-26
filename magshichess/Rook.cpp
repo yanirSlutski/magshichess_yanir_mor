@@ -16,7 +16,6 @@ Pieces::Rook::~Rook()
 }
 
 //check if THE ROOK! can move to the position specefied
-//TODO add expetions
 bool Pieces::Rook::move(std::string move, Piece* (&board)[ROW][COL]) const
 {
 	if (checkMoveInOneDirection(move, -1, 0, board) || // check straight up

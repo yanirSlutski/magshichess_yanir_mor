@@ -4,8 +4,4 @@ connect frontend
 
 update uml
 
-add try and catch for twoKingOfSameColor
-
-make update vector method in board.cpp
-
-do a isInCheck function and isMate
+do isMate() in board.h and .cpp

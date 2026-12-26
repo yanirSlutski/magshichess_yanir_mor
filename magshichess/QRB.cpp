@@ -10,7 +10,7 @@ QRB::~QRB()
 
 }
 
-//TODO ADD EXPETIONS AND CATCH AND DOCS STRING TO FUNCTIONS
+
 bool QRB::checkMoveInOneDirection(std::string move, int yDirection, int xDirection, Piece* (&board)[ROW][COL]) const
 {
 	bool isValid = false;
@@ -30,7 +30,7 @@ bool QRB::checkMoveInOneDirection(std::string move, int yDirection, int xDirecti
 		{
 			isValid = true;
 			break;
-		}// no need for else block because break already does the same thing
+		}
 
 		if (board[y][x] != nullptr)
 		{

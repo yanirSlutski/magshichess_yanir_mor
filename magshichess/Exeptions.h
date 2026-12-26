@@ -34,5 +34,15 @@ public:
 	}
 };
 
+//when a king of a color wasnt crated
+class noKing : public std::exception
+{
+public:
+	const char* what() const noexcept override
+	{
+		return "ERROR: didnt make a king of one of the colors or both";
+	}
+};
+
 
 

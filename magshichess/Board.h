@@ -38,21 +38,18 @@ public:
 	void printBoard();
 
 
-private:
+//private:
 	//fields
-	Piece* _lastEatenPiece;
 	std::vector<Piece*> _whitePieces;
 	std::vector<Piece*> _blackPieces;
 	std::string whiteKingPos;
 	std::string blackKingPos;
 	Piece* _board[ROW][COL];
 
-
-
 	//methods for helping with updating / manging the fields/methods
 	bool isInCheck(bool color); // checks if the chosen color's king is threatend
-	void movePiece(std::string move);
-	void updateVector(std::string dst);//TODO
+	void movePiece(std::string move);// moves a piece according to the move given on the board and eats the piece at the dst square
+	void updateVectors(std::string pieceEatenPos);
 
 
 };
