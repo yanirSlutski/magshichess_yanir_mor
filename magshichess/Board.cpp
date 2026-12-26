@@ -110,32 +110,36 @@ int Board::move(std::string move, bool turnColor)
 {
 	
 	int srcRow = 0, srcCol = 0, dstRow = 0, dstCol = 0;
-	Utils::getColAndRow(move.substr(0, 2), srcRow, srcCol);
-	Utils::getColAndRow(move.substr(2, 2), dstRow, dstCol);
-
-	if (0 > srcRow || srcRow > ROW ||
-		0 > srcCol || srcCol > COL ||
-		0 > dstRow || dstRow > ROW ||
-		0 > dstCol || dstCol > COL)
+	try
 	{
-		return OUT_OF_BOUNDS; // positions are not in the board dimensions
+		Utils::getColAndRow(move.substr(0, 2), srcRow, srcCol);
+		Utils::getColAndRow(move.substr(2, 2), dstRow, dstCol);
+	}
+	// if out of bounds
+	catch (const outOfBounds& e)
+	{
+		return OUT_OF_BOUNDS;
 	}
 
+	// if src square is equal dst square
 	if (srcRow == dstRow && srcCol == dstCol)
 	{
-		return SRC_EQUAL_DST; // if src square is equal dst square
+		return SRC_EQUAL_DST; 
 	}
 
+	//check if there is a piece of the current player in src square
 	if (this->_board[srcRow][srcCol] == nullptr || this->_board[srcRow][srcCol]->getColor() != turnColor)
 	{
-		return NO_PIECE_AT_SRC;//check if there is a piece of the current player in src square
+		return NO_PIECE_AT_SRC;
 	}
 
+	// there is a piece of the current player in the dst square
 	if (this->_board[dstRow][dstCol] != nullptr && this->_board[dstRow][dstCol]->getColor() == turnColor)
 	{
-		return SAME_PLAYER_DST;// there is a piece of the current player in the dst square
+		return SAME_PLAYER_DST;
 	}
 
+	//if the move cannot be preformed by the piece in that square
 	if (!this->_board[srcRow][srcCol]->move(move, this->_board))
 	{
 		return INVALID_PIECE_MOVEMENT;
@@ -244,7 +248,7 @@ int main()
 	Utils::getColAndRow(test->getPos(), row, col);
 	newBoard._board[row][col] = test;
 
-	Pieces::Rook* rook = new Pieces::Rook(WHITE, "b5");
+	Pieces::Rook* rook = new Pieces::Rook(WHITE, "b4");
 	Utils::getColAndRow(rook->getPos(), row, col);
 	newBoard._board[row][col] = rook;
 

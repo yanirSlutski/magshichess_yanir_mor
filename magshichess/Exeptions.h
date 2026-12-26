@@ -3,6 +3,7 @@
 #include <string.h>
 #include <iostream>
 
+//when there is a mismatch between the piece pos and the board pos for that piece
 class wrongPosition : public std::exception
 {
 public:
@@ -12,9 +13,11 @@ public:
 	}
 };
 
+//when the mov is out of bounds
 class outOfBounds : public std::exception
 {
 public:
+
 	const char* what() const noexcept override
 	{
 		return "ERROR: out of board bounds";

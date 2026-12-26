@@ -1,5 +1,6 @@
 #pragma once
 
+//a file used to include all Pieces in one include and to keep order
 #include "Piece.h"
 #include "Rook.h"
 #include "King.h"

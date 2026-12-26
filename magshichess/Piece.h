@@ -9,14 +9,17 @@ class Piece
 {
 protected:
 	//fields
-	bool _color; //false/0 = white, true/1 = black
+	bool _color; //false = white, true = black
 	std::string _pos; //example: "e4"
 	bool _hasMoved; //used for pawn, king, rook for their special moves
 
+	//throws exeption if the there is a mismatch between the piece pos and the board pos for that piece
 	void isSamePosAsBoard(std::string pos) const;
 
 public:
 	//methods
+
+	//constructor and destructor
 	Piece(bool color, std::string pos);
 	~Piece();
 
@@ -28,7 +31,6 @@ public:
 	//setters
 	void setPos(std::string pos);
 	
-
-	//extra
-	virtual bool move(std::string move, Piece* (&board)[ROW][COL]) const = 0;//returns true if the move is valid false otherwise
+	//returns true if the move is valid false otherwise
+	virtual bool move(std::string move, Piece* (&board)[ROW][COL]) const = 0;
 };
